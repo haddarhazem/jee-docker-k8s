@@ -1,0 +1,7 @@
+</main>
+<footer class="pied">
+    Page servie par le conteneur <strong><c:out value="${pod}"/></strong>.
+    Rafraîchissez : avec plusieurs réplicas, Nginx envoie la requête à un autre conteneur.
+</footer>
+</body>
+</html>

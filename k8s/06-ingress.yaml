@@ -1,0 +1,21 @@
+# Ingress : regle de routage HTTP lue par le Nginx Ingress Controller.
+# "Toute requete sur http://localhost/ -> Service jee-app -> un des pods WildFly"
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jee-app
+  namespace: jee-demo
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jee-app
+                port:
+                  name: http

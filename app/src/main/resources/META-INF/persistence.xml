@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="etudiantsPU" transaction-type="JTA">
+        <!-- Datasource definie dans WildFly (voir docker/wildfly/configure.cli).
+             L'adresse de la base vient des variables d'environnement du conteneur. -->
+        <jta-data-source>java:jboss/datasources/EtudiantsDS</jta-data-source>
+        <class>com.demo.etudiants.model.Etudiant</class>
+
+        <properties>
+            <!-- Le schema est cree par PostgreSQL (script d'initialisation) :
+                 Hibernate ne touche pas aux tables. -->
+            <property name="hibernate.hbm2ddl.auto" value="none"/>
+            <!-- Dialecte explicite : l'application peut demarrer meme si la base
+                 n'est pas encore prete (cas frequent dans Kubernetes). -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.boot.allow_jdbc_metadata_access" value="false"/>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

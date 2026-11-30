@@ -1,0 +1,5 @@
+# Espace de noms : isole toutes les ressources du projet
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jee-demo

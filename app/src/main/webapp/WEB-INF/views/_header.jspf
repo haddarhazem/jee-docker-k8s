@@ -1,0 +1,24 @@
+<%@ page contentType="text/html;charset=UTF-8" session="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion des étudiants · JEE sur Kubernetes</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <style>:root { --accent: ${couleur}; }</style>
+</head>
+<body>
+<header class="bandeau">
+    <div class="bandeau-titre">
+        <a href="${pageContext.request.contextPath}/etudiants">Gestion des étudiants</a>
+        <span class="sous-titre">Application Jakarta EE · WildFly · PostgreSQL</span>
+    </div>
+    <dl class="bandeau-infos" title="Informations fournies par le conteneur qui a traité cette requête">
+        <div><dt>Pod</dt><dd><c:out value="${pod}"/></dd></div>
+        <div><dt>Nœud</dt><dd><c:out value="${noeud}"/></dd></div>
+        <div><dt>Version</dt><dd class="version">v<c:out value="${version}"/></dd></div>
+    </dl>
+</header>
+<main>

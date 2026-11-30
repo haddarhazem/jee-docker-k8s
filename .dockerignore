@@ -1,0 +1,8 @@
+# Seuls app/ et docker/wildfly/ sont utiles a l'image : on exclut le reste
+app/target
+k8s
+cluster
+scripts
+docs
+*.md
+.git

@@ -1,0 +1,15 @@
+# Service : adresse stable unique "jee-app" devant les 3 pods WildFly.
+# Il ne garde que les pods "prets" (readinessProbe OK).
+apiVersion: v1
+kind: Service
+metadata:
+  name: jee-app
+  namespace: jee-demo
+spec:
+  type: ClusterIP            # interne au cluster : l'exterieur passe par l'Ingress
+  selector:
+    app: jee-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

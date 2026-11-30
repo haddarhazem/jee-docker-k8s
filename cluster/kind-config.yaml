@@ -1,0 +1,24 @@
+# Cluster Kubernetes local cree avec "kind" (Kubernetes IN Docker) :
+# chaque NOEUD du cluster est lui-meme un conteneur Docker.
+#   kind create cluster --config cluster/kind-config.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: jee-demo
+nodes:
+  # Noeud de controle : heberge aussi le Nginx Ingress Controller
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    # Le port 80 du PC est relie au port 80 du noeud => http://localhost
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+  # Deux noeuds de travail : les pods WildFly sont repartis dessus
+  - role: worker
+  - role: worker

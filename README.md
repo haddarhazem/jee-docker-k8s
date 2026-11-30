@@ -1,0 +1,103 @@
+# Conteneurisation d'une application JEE avec Docker et Kubernetes
+
+Application **« Gestion des étudiants »** (Jakarta EE 10) déployée avec trois serveurs :
+
+| Serveur | Rôle | Dans Docker Compose | Dans Kubernetes |
+|---|---|---|---|
+| **Nginx** | Point d'entrée HTTP, répartition de charge | conteneur `nginx` | **Nginx Ingress Controller** + ressource `Ingress` |
+| **WildFly 42** | Serveur d'application JEE (servlets, JSP, EJB, JPA) | service `app` | `Deployment` de 3 pods |
+| **PostgreSQL 16** | Base de données | service `postgres` + volume | `StatefulSet` + `PersistentVolumeClaim` |
+
+```
+Navigateur ──► Nginx Ingress ──► Service jee-app ──► WildFly (pod 1 | pod 2 | pod 3) ──► Service postgres ──► PostgreSQL (postgres-0) ──► Volume persistant
+```
+
+## Prérequis
+
+- Docker Desktop (en cours d'exécution)
+- `kubectl` et [`kind`](https://kind.sigs.k8s.io/) (`winget install Kubernetes.kind`)
+- Le port **80** libre (Kubernetes) et le port **8080** libre (Docker Compose)
+
+Java et Maven ne sont **pas** nécessaires : la compilation se fait dans Docker (build multi-stage).
+
+## Structure du projet
+
+```
+app/                      Application JEE (Maven, packaging ROOT.war)
+  src/main/java/.../model      Entité JPA Etudiant
+  src/main/java/.../service    EJB EtudiantService (transactions JTA)
+  src/main/java/.../web        Servlets : CRUD, /info, /health/live, /health/ready
+  src/main/webapp/WEB-INF      Vues JSP + jboss-web.xml
+docker/
+  Dockerfile              Build multi-stage : Maven -> WildFly
+  wildfly/configure.cli   Datasource PostgreSQL configurée par variables d'environnement
+  wildfly/module.xml      Module WildFly du pilote JDBC PostgreSQL
+  postgres/init.sql       Création de la table + données de départ
+  nginx/nginx.conf        Reverse proxy (version Compose)
+  docker-compose.yml      Les 3 serveurs sur une machine
+cluster/kind-config.yaml  Cluster local : 1 nœud de contrôle + 2 nœuds de travail
+k8s/                      Manifestes Kubernetes (appliqués dans l'ordre des numéros)
+scripts/                  Scripts PowerShell de mise en place et de démo
+```
+
+## Partie 1 : Docker (Docker Compose)
+
+```powershell
+docker compose -f docker/docker-compose.yml up --build -d
+```
+
+Ouvrir http://localhost:8080. Pour lancer 3 serveurs WildFly derrière Nginx :
+
+```powershell
+docker compose -f docker/docker-compose.yml up -d --scale app=3
+```
+
+Arrêter (ajouter `-v` pour effacer aussi les données) :
+
+```powershell
+docker compose -f docker/docker-compose.yml down
+```
+
+## Partie 2 : Kubernetes
+
+Exécuter depuis la racine du projet :
+
+```powershell
+.\scripts\01-creer-cluster.ps1      # cluster kind + Nginx Ingress Controller
+.\scripts\02-construire-images.ps1  # images jee-app:1.0 (bleu) et jee-app:2.0 (vert)
+.\scripts\03-deployer.ps1           # kubectl apply -f k8s/
+```
+
+Ouvrir http://localhost. Le bandeau affiche le **pod**, le **nœud** et la **version** qui ont traité la requête.
+
+> `01-creer-cluster.ps1` bascule `kubectl` sur le contexte `kind-jee-demo`. Pour revenir à un autre cluster : `kubectl config use-context <nom>`.
+
+Si PowerShell refuse d'exécuter les scripts, autoriser les scripts pour la session en cours :
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+```
+
+## Scénarios de démo
+
+| Script | Démontre | Commande clé |
+|---|---|---|
+| `demo-1-repartition-charge.ps1` | Les requêtes sont réparties entre les pods | (Ingress + Service) |
+| `demo-2-auto-reparation.ps1` | Un pod supprimé est recréé automatiquement | `kubectl delete pod` |
+| `demo-3-mise-a-echelle.ps1` | Passage de 3 à 5 serveurs WildFly | `kubectl scale --replicas=5` |
+| `demo-4-mise-a-jour.ps1` | v1 → v2 sans aucune requête en erreur | `kubectl set image` |
+| `demo-5-retour-arriere.ps1` | Retour à la version précédente | `kubectl rollout undo` |
+| `demo-6-persistance.ps1` | Les données survivent à la suppression de PostgreSQL | `kubectl delete pod postgres-0` |
+
+Nettoyage : `.\scripts\99-supprimer-cluster.ps1`
+
+## Points techniques à retenir
+
+- **Une seule image, plusieurs environnements** : la datasource WildFly lit `DB_HOST`, `DB_USER`, `DB_PASSWORD`… au démarrage (`${env.DB_HOST}`). Compose les fournit directement ; Kubernetes les fournit via une `ConfigMap` et un `Secret`.
+- **Build multi-stage** : l'image finale ne contient ni Maven ni le code source, seulement WildFly et `ROOT.war`.
+- **Sondes de santé** : `startupProbe` (WildFly démarre lentement), `readinessProbe` sur `/health/ready` (la base répond-elle ?) et `livenessProbe` sur `/health/live`.
+- **Mise à jour sans coupure** : `maxUnavailable: 0` et `maxSurge: 1`. Un ancien pod n'est supprimé que lorsque le nouveau est prêt.
+- **Schéma créé par PostgreSQL** (`init.sql`), pas par Hibernate : plusieurs pods WildFly peuvent démarrer en même temps sans conflit.
+- **Application sans état** (pas de session HTTP) : n'importe quel pod peut traiter n'importe quelle requête.
+
+> Remarque : le projet communautaire **ingress-nginx** a été mis à la retraite en mars 2026 (plus de nouvelles versions). Il reste parfait pour apprendre et pour cette démo ; en production, on se tournerait vers la **Gateway API** ou un autre contrôleur.

@@ -1,0 +1,55 @@
+# =====================================================================
+#  Etape "Docker" du projet : les 3 serveurs sur une seule machine.
+#  Depuis la racine du projet :
+#     docker compose -f docker/docker-compose.yml up --build -d
+#     docker compose -f docker/docker-compose.yml up -d --scale app=3
+#  Application : http://localhost:8080
+# =====================================================================
+name: jee-demo
+
+services:
+
+  # ---- Serveur de base de donnees ----
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: etudiants
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app-secret-2026
+    volumes:
+      - pgdata:/var/lib/postgresql/data              # donnees persistantes
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d etudiants"]
+      interval: 5s
+      retries: 10
+
+  # ---- Serveur d'application JEE (WildFly) ----
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: jee-app:1.0
+    environment:
+      DB_HOST: postgres          # nom du service = nom DNS dans le reseau Docker
+      DB_PORT: "5432"
+      DB_NAME: etudiants
+      DB_USER: app
+      DB_PASSWORD: app-secret-2026
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Pas de "ports" : WildFly n'est joignable qu'a travers Nginx.
+
+  # ---- Reverse proxy (point d'entree unique) ----
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+
+volumes:
+  pgdata:

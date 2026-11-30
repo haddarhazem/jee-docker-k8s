@@ -1,0 +1,29 @@
+# Configuration de WildFly appliquee pendant le "docker build".
+# Les valeurs ${env.XXX:defaut} sont lues AU DEMARRAGE du conteneur :
+# la meme image fonctionne donc avec Docker Compose et avec Kubernetes,
+# seule la configuration (variables d'environnement) change.
+
+embed-server --std-out=echo --server-config=standalone.xml
+
+# 1) Declarer le pilote JDBC PostgreSQL (module org.postgresql)
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql, driver-module-name=org.postgresql, driver-xa-datasource-class-name=org.postgresql.xa.PGXADataSource)
+
+# 2) Datasource utilisee par JPA (persistence.xml)
+data-source add \
+    --name=EtudiantsDS \
+    --jndi-name=java:jboss/datasources/EtudiantsDS \
+    --driver-name=postgresql \
+    --connection-url="jdbc:postgresql://${env.DB_HOST:localhost}:${env.DB_PORT:5432}/${env.DB_NAME:etudiants}" \
+    --user-name="${env.DB_USER:app}" \
+    --password="${env.DB_PASSWORD:app}" \
+    --min-pool-size=0 \
+    --max-pool-size=10 \
+    --validate-on-match=true \
+    --background-validation=false \
+    --valid-connection-checker-class-name=org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker \
+    --exception-sorter-class-name=org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter
+
+# 3) Retirer la page d'accueil par defaut de WildFly : notre application est servie sur "/"
+/subsystem=undertow/server=default-server/host=default-host/location=\/:remove
+
+stop-embedded-server

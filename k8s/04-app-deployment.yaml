@@ -1,0 +1,76 @@
+# =====================================================================
+#  Serveur d'application WildFly (application JEE)
+#  Deployment = "je veux en permanence 3 copies identiques de ce conteneur"
+# =====================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jee-app
+  namespace: jee-demo
+  labels:
+    app: jee-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: jee-app
+  # Mise a jour progressive : on cree 1 nouveau pod, on attend qu'il soit
+  # pret, puis on supprime 1 ancien... => aucune coupure de service.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: jee-app
+    spec:
+      # Repartir les pods sur les differents noeuds autant que possible
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: jee-app
+      containers:
+        - name: wildfly
+          image: jee-app:1.0
+          imagePullPolicy: IfNotPresent     # image locale, chargee avec "kind load"
+          ports:
+            - name: http
+              containerPort: 8080
+          # Configuration injectee depuis la ConfigMap et le Secret
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-secret
+          env:
+            # Downward API : Kubernetes donne au conteneur son nom de pod et de noeud
+            - name: POD_NAME
+              valueFrom:
+                fieldRef: { fieldPath: metadata.name }
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef: { fieldPath: spec.nodeName }
+          # Demarrage : WildFly met ~15-30 s a demarrer. Tant que cette sonde
+          # n'a pas reussi, les deux autres ne sont pas evaluees.
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 36            # jusqu'a 3 minutes
+          # Pret a recevoir du trafic ? (base joignable)
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 5
+            failureThreshold: 2
+          # Toujours vivant ? Sinon Kubernetes redemarre le conteneur
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 200m, memory: 384Mi }
+            limits:   { memory: 768Mi }
