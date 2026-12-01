@@ -20,6 +20,24 @@
         ],
         "createdAt": "2026-12-01T22:03:35.239Z",
         "reason": "Finish reviewer + Claude: .plaque::before is the contract-named version band (blue v1 / green v2 / red failed) on the top edge of square plates, the live data channel of the rolling-update demo; only side-tab finding in this file"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bahnschrift",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-01T22:41:29.044Z",
+        "reason": "Claude decided: throwaway decision sketch written before DESIGN.md; the shipped build uses self-hosted Barlow"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "gill sans",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-01T22:41:29.148Z",
+        "reason": "Claude decided: unchosen decision sketch (Isotype card), not part of the shipped system"
       }
     ]
   }
