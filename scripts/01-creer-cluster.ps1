@@ -17,7 +17,7 @@ Lancer 'kubectl get nodes -o wide'
 Etape 'Installation du Nginx Ingress Controller (point d''entrée HTTP du cluster)'
 Lancer 'kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/kind/deploy.yaml'
 
-Etape 'Attente du démarrage du contrôleur Ingress'
-Lancer 'kubectl -n ingress-nginx rollout status deployment/ingress-nginx-controller --timeout=240s'
+Etape 'Attente du démarrage du contrôleur Ingress (le premier téléchargement de l''image peut être long)'
+Lancer 'kubectl -n ingress-nginx rollout status deployment/ingress-nginx-controller --timeout=600s'
 
 Write-Host "`n  Cluster prêt." -ForegroundColor Green

@@ -89,7 +89,20 @@ Set-ExecutionPolicy -Scope Process Bypass
 | `demo-5-retour-arriere.ps1` | Retour à la version précédente | `kubectl rollout undo` |
 | `demo-6-persistance.ps1` | Les données survivent à la suppression de PostgreSQL | `kubectl delete pod postgres-0` |
 
+`demo-3` attend que vous appuyiez sur Entrée avant de revenir à 3 réplicas (ajoutez `-SansPause` pour enchaîner).
+
 Nettoyage : `.\scripts\99-supprimer-cluster.ps1`
+
+### Résultats obtenus lors des tests
+
+| Démo | Résultat |
+|---|---|
+| 1. Répartition | 12 requêtes réparties sur les 3 pods (3 / 4 / 5) |
+| 2. Auto-réparation | Pod recréé et prêt en ~11 s ; l'application a répondu pendant ce temps |
+| 3. Mise à l'échelle | 5 pods prêts en ~20 s, puis retour à 3 |
+| 4. Mise à jour v1 → v2 | 52 requêtes réussies, 0 en erreur |
+| 5. Retour arrière | 52 requêtes réussies, 0 en erreur |
+| 6. Persistance | 6 étudiants avant la suppression de `postgres-0`, 6 après |
 
 ## Points techniques à retenir
 
@@ -97,6 +110,7 @@ Nettoyage : `.\scripts\99-supprimer-cluster.ps1`
 - **Build multi-stage** : l'image finale ne contient ni Maven ni le code source, seulement WildFly et `ROOT.war`.
 - **Sondes de santé** : `startupProbe` (WildFly démarre lentement), `readinessProbe` sur `/health/ready` (la base répond-elle ?) et `livenessProbe` sur `/health/live`.
 - **Mise à jour sans coupure** : `maxUnavailable: 0` et `maxSurge: 1`. Un ancien pod n'est supprimé que lorsque le nouveau est prêt.
+- **Arrêt propre (`preStop`)** : un pod supprimé attend 10 s avant d'arrêter WildFly, le temps que Nginx Ingress le retire de sa liste. Sans ce délai, environ 2 requêtes sur 40 échouaient pendant une mise à jour ; avec, 0 sur 52.
 - **Schéma créé par PostgreSQL** (`init.sql`), pas par Hibernate : plusieurs pods WildFly peuvent démarrer en même temps sans conflit.
 - **Application sans état** (pas de session HTTP) : n'importe quel pod peut traiter n'importe quelle requête.
 

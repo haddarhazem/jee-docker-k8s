@@ -9,6 +9,9 @@ metadata:
   namespace: jee-demo
   labels:
     app: jee-app
+  annotations:
+    # Texte affiche par "kubectl rollout history" pour cette revision
+    kubernetes.io/change-cause: "Version 1.0 (deploiement initial)"
 spec:
   replicas: 3
   selector:
@@ -26,6 +29,7 @@ spec:
       labels:
         app: jee-app
     spec:
+      terminationGracePeriodSeconds: 40   # 10 s de preStop + arret de WildFly
       # Repartir les pods sur les differents noeuds autant que possible
       topologySpreadConstraints:
         - maxSkew: 1
@@ -71,6 +75,14 @@ spec:
             httpGet: { path: /health/live, port: http }
             periodSeconds: 10
             failureThreshold: 3
+          # Arret propre : quand Kubernetes supprime un pod, il le retire du Service
+          # ET envoie l'arret au conteneur en meme temps. Nginx Ingress met quelques
+          # secondes a apprendre que le pod est retire : on attend 10 s avant
+          # d'arreter WildFly pour qu'aucune requete n'arrive sur un serveur eteint.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10
           resources:
             requests: { cpu: 200m, memory: 384Mi }
             limits:   { memory: 768Mi }
