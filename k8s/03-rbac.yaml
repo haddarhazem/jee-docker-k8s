@@ -1,0 +1,76 @@
+# =====================================================================
+#  Droits de l'application sur son propre cluster (RBAC)
+#  Le tableau de bord lit l'etat du cluster et lance les demonstrations
+#  via l'API Kubernetes. Principe du moindre privilege : uniquement ce
+#  qui est necessaire, et uniquement dans le namespace jee-demo
+#  (plus la lecture seule de la liste des noeuds).
+# =====================================================================
+
+# Identite des pods WildFly
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: jee-app
+  namespace: jee-demo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: jee-app-demo
+  namespace: jee-demo
+rules:
+  # Voir les pods et en supprimer un (demos auto-reparation et persistance)
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "delete"]
+  # Fil des evenements et etat du volume
+  - apiGroups: [""]
+    resources: ["events", "persistentvolumeclaims"]
+    verbs: ["get", "list"]
+  # Lire le deploiement et changer son image (mise a jour / retour arriere)
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["jee-app"]
+    verbs: ["get", "patch"]
+  # Changer le nombre de replicas (mise a l'echelle)
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    resourceNames: ["jee-app"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: jee-app-demo
+  namespace: jee-demo
+subjects:
+  - kind: ServiceAccount
+    name: jee-app
+    namespace: jee-demo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: jee-app-demo
+---
+# Les noeuds n'appartiennent a aucun namespace : il faut un ClusterRole (lecture seule)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: jee-demo-nodes-reader
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: jee-demo-nodes-reader
+subjects:
+  - kind: ServiceAccount
+    name: jee-app
+    namespace: jee-demo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: jee-demo-nodes-reader

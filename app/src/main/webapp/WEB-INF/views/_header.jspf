@@ -5,20 +5,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gestion des étudiants · JEE sur Kubernetes</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-    <style>:root { --accent: ${couleur}; }</style>
+    <title><c:out value="${titre}"/> · Gestion des étudiants</title>
+    <link rel="preload" href="${pageContext.request.contextPath}/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+    <%-- ?v= : chaque version de l'image a son propre CSS, le navigateur ne garde pas l'ancien en cache --%>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=${version}">
 </head>
-<body>
-<header class="bandeau">
-    <div class="bandeau-titre">
-        <a href="${pageContext.request.contextPath}/etudiants">Gestion des étudiants</a>
-        <span class="sous-titre">Application Jakarta EE · WildFly · PostgreSQL</span>
+<body class="${classePage}">
+<header class="cadre">
+    <div class="marque">
+        <a href="${pageContext.request.contextPath}/cluster">Gestion des étudiants</a>
+        <span>Jakarta EE · WildFly · PostgreSQL · Kubernetes</span>
     </div>
-    <dl class="bandeau-infos" title="Informations fournies par le conteneur qui a traité cette requête">
-        <div><dt>Pod</dt><dd><c:out value="${pod}"/></dd></div>
-        <div><dt>Nœud</dt><dd><c:out value="${noeud}"/></dd></div>
-        <div><dt>Version</dt><dd class="version">v<c:out value="${version}"/></dd></div>
+    <dl class="regle" id="regle">
+        <div><dt>Namespace</dt><dd id="r-ns"><c:out value="${namespace}"/></dd></div>
+        <div><dt>Déploiement</dt><dd>jee-app</dd></div>
+        <div><dt>Révision</dt><dd id="r-rev">—</dd></div>
+        <div><dt>Image cible</dt><dd id="r-image">jee-app:<c:out value="${version}"/></dd></div>
     </dl>
+    <nav class="onglets" aria-label="Pages">
+        <a href="${pageContext.request.contextPath}/cluster" ${onglet == 'cluster' ? 'aria-current="page"' : ''}>Cluster</a>
+        <a href="${pageContext.request.contextPath}/etudiants" ${onglet == 'etudiants' ? 'aria-current="page"' : ''}>Étudiants</a>
+    </nav>
+    <p class="servi">Page servie par<strong id="servi-par">#<c:out value="${code}"/></strong></p>
 </header>
-<main>

@@ -10,3 +10,6 @@ data:
   DB_HOST: postgres        # nom du Service PostgreSQL (DNS interne du cluster)
   DB_PORT: "5432"
   DB_NAME: etudiants
+  # Boutons de demonstration du tableau de bord (scale, suppression de pod,
+  # mise a jour...). Mettre "false" pour un tableau de bord en lecture seule.
+  DEMO_ACTIONS: "true"

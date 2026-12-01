@@ -26,8 +26,10 @@ Java et Maven ne sont **pas** nécessaires : la compilation se fait dans Docker 
 app/                      Application JEE (Maven, packaging ROOT.war)
   src/main/java/.../model      Entité JPA Etudiant
   src/main/java/.../service    EJB EtudiantService (transactions JTA)
-  src/main/java/.../web        Servlets : CRUD, /info, /health/live, /health/ready
-  src/main/webapp/WEB-INF      Vues JSP + jboss-web.xml
+  src/main/java/.../web        Servlets : /cluster, /api/cluster, CRUD, /info, /health/live, /health/ready
+  src/main/java/.../k8s        Client de l'API Kubernetes + lecture de l'état du cluster
+  src/main/webapp/WEB-INF      Vues JSP (tableau de bord, étudiants) + jboss-web.xml
+  src/main/webapp/js, css, fonts  Script du tableau de bord, feuille de style, polices Barlow
 docker/
   Dockerfile              Build multi-stage : Maven -> WildFly
   wildfly/configure.cli   Datasource PostgreSQL configurée par variables d'environnement
@@ -37,6 +39,8 @@ docker/
   docker-compose.yml      Les 3 serveurs sur une machine
 cluster/kind-config.yaml  Cluster local : 1 nœud de contrôle + 2 nœuds de travail
 k8s/                      Manifestes Kubernetes (appliqués dans l'ordre des numéros)
+  00-namespace  01-configmap  02-secret  03-rbac  04-postgres
+  05-app-deployment  06-app-service  07-ingress
 scripts/                  Scripts PowerShell de mise en place et de démo
 ```
 
@@ -68,7 +72,23 @@ Exécuter depuis la racine du projet :
 .\scripts\03-deployer.ps1           # kubectl apply -f k8s/
 ```
 
-Ouvrir http://localhost. Le bandeau affiche le **pod**, le **nœud** et la **version** qui ont traité la requête.
+Ouvrir http://localhost : c'est le **tableau de bord du cluster** (voir ci-dessous). L'onglet **Étudiants** contient l'application CRUD.
+
+## Le tableau de bord du cluster (`/cluster`)
+
+Le cluster est affiché comme un tableau de score de stade, lisible sur un écran projeté :
+
+- **Une colonne par nœud**, et dans chaque colonne **une plaque par pod**. Le grand nombre est le score du pod : les requêtes qu'il a servies depuis l'ouverture de la page. Il monte à chaque réponse, ce qui montre la répartition de charge en direct.
+- **La bande en haut de chaque plaque donne la version** : bleu pour v1.0, vert pour v2.0, rouge si le pod est en échec.
+- **États d'un pod** : contour en pointillés (création du conteneur), hachures animées (démarrage de WildFly, sonde readiness pas encore OK), plaque blanche (prêt), plaque grisée et barrée (arrêt en cours).
+- **PostgreSQL** a sa propre plaque, avec le nombre d'étudiants et, dessous, son **volume persistant**, qui reste quand le pod disparaît.
+- **Ruban des 120 dernières requêtes** : une barre par requête, rouge si elle a échoué. Pendant une mise à jour, le ruban passe du bleu au vert sans aucune barre rouge.
+- **Boutons jaunes** : mise à l'échelle (−/+), supprimer un pod, déployer la v2.0 ou revenir à la v1.0, supprimer le pod PostgreSQL. Après chaque clic, la **commande `kubectl` équivalente** s'affiche avec une phrase qui explique ce qu'il faut observer.
+- **Événements Kubernetes** : le fil des événements du namespace (Scheduled, Pulled, Started, Killing, Unhealthy…), avec une traduction courte.
+
+Rien n'est simulé : l'application lit l'**API Kubernetes** avec l'identité de son pod (`ServiceAccount jee-app`). Ses droits, définis dans [`k8s/03-rbac.yaml`](k8s/03-rbac.yaml), sont limités au namespace `jee-demo` : lire les pods, les événements et le volume, supprimer un pod, modifier l'image et le nombre de réplicas du Deployment `jee-app`. Seule la liste des nœuds est lue au niveau du cluster, en lecture seule.
+
+Pour un tableau de bord en lecture seule, mettre `DEMO_ACTIONS: "false"` dans [`k8s/01-configmap.yaml`](k8s/01-configmap.yaml), puis relancer les pods (`kubectl -n jee-demo rollout restart deployment/jee-app`). Avec Docker Compose, il n'y a pas d'API Kubernetes : le tableau de bord n'affiche que le trafic et les conteneurs qui répondent.
 
 > `01-creer-cluster.ps1` bascule `kubectl` sur le contexte `kind-jee-demo`. Pour revenir à un autre cluster : `kubectl config use-context <nom>`.
 
@@ -79,6 +99,8 @@ Set-ExecutionPolicy -Scope Process Bypass
 ```
 
 ## Scénarios de démo
+
+Les démonstrations se lancent depuis les boutons du tableau de bord. Les mêmes scénarios existent aussi en scripts PowerShell, pour les montrer dans un terminal :
 
 | Script | Démontre | Commande clé |
 |---|---|---|
@@ -113,5 +135,6 @@ Nettoyage : `.\scripts\99-supprimer-cluster.ps1`
 - **Arrêt propre (`preStop`)** : un pod supprimé attend 10 s avant d'arrêter WildFly, le temps que Nginx Ingress le retire de sa liste. Sans ce délai, environ 2 requêtes sur 40 échouaient pendant une mise à jour ; avec, 0 sur 52.
 - **Schéma créé par PostgreSQL** (`init.sql`), pas par Hibernate : plusieurs pods WildFly peuvent démarrer en même temps sans conflit.
 - **Application sans état** (pas de session HTTP) : n'importe quel pod peut traiter n'importe quelle requête.
+- **La base de données est un point unique de défaillance** : en supprimant `postgres-0`, les sondes readiness de WildFly échouent, donc Kubernetes retire tous les pods du Service pendant ~10 s (barres rouges dans le ruban). Les données, elles, survivent grâce au volume. En production, on utiliserait une base répliquée.
 
 > Remarque : le projet communautaire **ingress-nginx** a été mis à la retraite en mars 2026 (plus de nouvelles versions). Il reste parfait pour apprendre et pour cette démo ; en production, on se tournerait vers la **Gateway API** ou un autre contrôleur.

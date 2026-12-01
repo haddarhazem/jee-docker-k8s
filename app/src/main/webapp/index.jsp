@@ -1,1 +1,1 @@
-<%@ page session="false" %><% response.sendRedirect(request.getContextPath() + "/etudiants"); %>
+<%@ page session="false" %><% response.sendRedirect(request.getContextPath() + "/cluster"); %>

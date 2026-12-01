@@ -29,6 +29,9 @@ spec:
       labels:
         app: jee-app
     spec:
+      # Identite utilisee par le tableau de bord pour parler a l'API Kubernetes
+      # (droits definis dans 03-rbac.yaml)
+      serviceAccountName: jee-app
       terminationGracePeriodSeconds: 40   # 10 s de preStop + arret de WildFly
       # Repartir les pods sur les differents noeuds autant que possible
       topologySpreadConstraints:
@@ -59,6 +62,9 @@ spec:
             - name: NODE_NAME
               valueFrom:
                 fieldRef: { fieldPath: spec.nodeName }
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef: { fieldPath: metadata.namespace }
           # Demarrage : WildFly met ~15-30 s a demarrer. Tant que cette sonde
           # n'a pas reussi, les deux autres ne sont pas evaluees.
           startupProbe:

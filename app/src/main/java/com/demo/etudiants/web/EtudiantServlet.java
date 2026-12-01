@@ -107,10 +107,7 @@ public class EtudiantServlet extends HttpServlet {
     }
 
     private void ajouterInfosConteneur(HttpServletRequest req) {
-        req.setAttribute("pod", InfosConteneur.pod());
-        req.setAttribute("noeud", InfosConteneur.noeud());
-        req.setAttribute("version", InfosConteneur.version());
-        req.setAttribute("couleur", InfosConteneur.couleur());
+        InfosConteneur.preparerVue(req, "Étudiants", "etudiants", "page-etudiants");
         req.setAttribute("total", service.compter());
     }
 

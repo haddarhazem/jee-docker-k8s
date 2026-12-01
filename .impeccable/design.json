@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T22:37:05.550Z",
+  "title": "Design System: Gestion des étudiants",
+  "extensions": {
+    "colorMeta": {
+      "ardoise": {
+        "role": "neutral",
+        "displayName": "Painted Slate",
+        "canonical": "#22303a",
+        "tonalRamp": [
+          "#1f272d",
+          "#354550",
+          "#496274",
+          "#5b809a",
+          "#819db1",
+          "#a9bac7",
+          "#cfd7de",
+          "#f0f3f4"
+        ]
+      },
+      "ardoise-fonce": {
+        "role": "neutral",
+        "displayName": "Deep Slate",
+        "canonical": "#18232b",
+        "tonalRamp": [
+          "#1f272e",
+          "#344551",
+          "#476276",
+          "#58809c",
+          "#7f9db3",
+          "#a7bac8",
+          "#ced7de",
+          "#f0f3f4"
+        ]
+      },
+      "ardoise-clair": {
+        "role": "neutral",
+        "displayName": "Lit Slate",
+        "canonical": "#33444f",
+        "tonalRamp": [
+          "#21272c",
+          "#37454d",
+          "#4c6270",
+          "#618094",
+          "#859dad",
+          "#abbac4",
+          "#d0d8dc",
+          "#f1f3f4"
+        ]
+      },
+      "craie": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#d5dde2",
+        "tonalRamp": [
+          "#21272b",
+          "#39444c",
+          "#4f626e",
+          "#647f90",
+          "#889daa",
+          "#adbac2",
+          "#d1d7db",
+          "#f1f3f4"
+        ]
+      },
+      "plaque": {
+        "role": "neutral",
+        "displayName": "Enamel White",
+        "canonical": "#fbfbf8",
+        "tonalRamp": [
+          "#2d2d1f",
+          "#505034",
+          "#757548",
+          "#9b9b5a",
+          "#b2b280",
+          "#c7c7a8",
+          "#dedece",
+          "#f4f4f0"
+        ]
+      },
+      "encre": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "encre-douce": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#46525b",
+        "tonalRamp": [
+          "#23272a",
+          "#3c4349",
+          "#536069",
+          "#6b7d8a",
+          "#8d9ba5",
+          "#b0b9bf",
+          "#d3d7da",
+          "#f1f2f3"
+        ]
+      },
+      "fond": {
+        "role": "neutral",
+        "displayName": "Wall",
+        "canonical": "#e7eae8",
+        "tonalRamp": [
+          "#252826",
+          "#3f4641",
+          "#59645c",
+          "#728278",
+          "#939f97",
+          "#b4bbb6",
+          "#d4d8d6",
+          "#f2f3f2"
+        ]
+      },
+      "trait": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c9cfcc",
+        "tonalRamp": [
+          "#252826",
+          "#3f4542",
+          "#59635e",
+          "#73817a",
+          "#949e99",
+          "#b4bbb8",
+          "#d5d8d6",
+          "#f2f3f2"
+        ]
+      },
+      "jaune": {
+        "role": "primary",
+        "displayName": "Scoreboard Yellow",
+        "canonical": "#f5c400",
+        "tonalRamp": [
+          "#40360c",
+          "#76610e",
+          "#b2900b",
+          "#f3c302",
+          "#f6d13c",
+          "#f1da7e",
+          "#f3e7ba",
+          "#faf7eb"
+        ]
+      },
+      "jaune-presse": {
+        "role": "primary",
+        "displayName": "Pressed Yellow",
+        "canonical": "#dcae00",
+        "tonalRamp": [
+          "#40350c",
+          "#76610e",
+          "#b28f0b",
+          "#f3c002",
+          "#f6cf3c",
+          "#f1d97e",
+          "#f3e7ba",
+          "#faf7eb"
+        ]
+      },
+      "v1": {
+        "role": "secondary",
+        "displayName": "Version One Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#101e3c",
+          "#17326e",
+          "#1944a4",
+          "#1655de",
+          "#4c7ce6",
+          "#88a6e7",
+          "#bfcdee",
+          "#ecf0f9"
+        ]
+      },
+      "v2": {
+        "role": "secondary",
+        "displayName": "Version Two Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#133922",
+          "#1d6839",
+          "#239a4f",
+          "#24d165",
+          "#56dc88",
+          "#8ee1ad",
+          "#c2ebd1",
+          "#edf8f1"
+        ]
+      },
+      "echec": {
+        "role": "tertiary",
+        "displayName": "Failure Red",
+        "canonical": "#d92d20",
+        "tonalRamp": [
+          "#3a1613",
+          "#69211c",
+          "#9c2920",
+          "#d42e21",
+          "#de5e54",
+          "#e2938d",
+          "#ebc4c1",
+          "#f8eded"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Tally",
+        "purpose": "Pod tallies at one shared size (--taille-score, computed from the smallest plate, 3rem to 16rem); also the failure counter and database student count."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on the Étudiants pages; traffic counters and the replica count."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Jersey codes, request path steps, head rule values, event reasons, plate footer version."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Copy, table cells, form fields, plate state lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked title of a slate column or panel, head rule terms, table column heads. Never placed above a larger heading."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "The equivalent kubectl command only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "served-lift",
+        "value": "0 .35rem 1rem rgba(0, 0, 0, .35)",
+        "purpose": "On a pod plate for 350ms after it served a request, with the tally roll-up. Never a resting style."
+      },
+      {
+        "name": "switch-thumb",
+        "value": "0 1px 2px rgba(0,0,0,.3)",
+        "purpose": "Contact shadow on the traffic switch knob; part of the control, not a surface."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tally-roll-up",
+        "value": "monte .32s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Tally digits rise from 45% below at 0.2 opacity on the plate that served a request."
+      },
+      {
+        "name": "plate-arrive",
+        "value": "arrivee .45s cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Plates and new events scale up from 0.94 and fade in."
+      },
+      {
+        "name": "plate-leave",
+        "value": "opacity .4s ease, transform .4s ease",
+        "purpose": "Removed plates fade and shrink to 0.94."
+      },
+      {
+        "name": "starting-hatch",
+        "value": "chantier 1.2s linear infinite",
+        "purpose": "The starting plate's diagonal hatch moves continuously while WildFly boots."
+      },
+      {
+        "name": "version-band",
+        "value": "background .4s ease",
+        "purpose": "Band colour change when a plate's version changes."
+      },
+      {
+        "name": "control",
+        "value": "background .15s",
+        "purpose": "Button hover/active colour change; the switch knob slides with transform .2s cubic-bezier(.2,.8,.2,1)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "projection",
+        "value": "root font-size clamp(14px, 1.04vw, 21px); one viewport at 1440x900 and 1920x1080"
+      },
+      {
+        "name": "narrow",
+        "value": "max-width: 1000px; root 15px, single scrolling column"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Demo Button",
+      "kind": "button",
+      "refersTo": "button-demo",
+      "description": "Yellow lever that triggers one Kubernetes demo; the sub-line names the concept.",
+      "html": "<button class=\"ds-btn-demo\">Supprimer un pod<small>Auto-réparation</small></button>",
+      "css": ".ds-btn-demo{display:block;width:100%;background:var(--jaune,#f5c400);color:var(--encre,#141414);border:0;border-radius:4px;padding:.7rem .9rem;font:600 1rem \"Barlow\",\"Segoe UI\",sans-serif;text-align:left;cursor:pointer;transition:background .15s}.ds-btn-demo small{display:block;font-weight:500;font-size:.78rem;color:#3b3200}.ds-btn-demo:hover{background:#ffd21a}.ds-btn-demo:active{background:var(--jaune-presse,#dcae00)}.ds-btn-demo:focus-visible{outline:3px solid var(--encre,#141414);outline-offset:2px}.ds-btn-demo:disabled{background:var(--trait,#c9cfcc);color:var(--encre-douce,#46525b);cursor:not-allowed}"
+    },
+    {
+      "name": "Header Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Tabs hung in the slate header; the current page is an enamel plate.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\">Cluster</a><a href=\"#\">Étudiants</a></nav>",
+      "css": ".ds-tabs{display:flex;gap:.3rem;background:var(--ardoise,#22303a);padding:.8rem}.ds-tabs a{color:var(--craie,#d5dde2);text-decoration:none;font:600 1rem \"Barlow\",\"Segoe UI\",sans-serif;padding:.55rem 1rem;border-radius:4px}.ds-tabs a:hover{color:var(--plaque,#fbfbf8);background:var(--ardoise-clair,#33444f)}.ds-tabs a[aria-current=page]{background:var(--plaque,#fbfbf8);color:var(--ardoise,#22303a)}.ds-tabs a:focus-visible{outline:3px solid var(--plaque,#fbfbf8);outline-offset:2px}"
+    },
+    {
+      "name": "Pod Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "One pod: version band on top, jersey code, state line, huge right-aligned tally at the shared size, version and age. The second plate shows the served lift.",
+      "html": "<div class=\"ds-col\"><article class=\"ds-plate\"><div class=\"ds-head\"><span class=\"ds-jersey\">#lmrtg</span><span class=\"ds-state\">Prêt</span></div><div class=\"ds-score\">12</div><div class=\"ds-foot\"><b>v1.0</b><span>43 s</span></div></article><article class=\"ds-plate ds-v2 ds-served\"><div class=\"ds-head\"><span class=\"ds-jersey\">#rlqt7</span><span class=\"ds-state\">Prêt</span></div><div class=\"ds-score\">12</div><div class=\"ds-foot\"><b>v2.0</b><span>8 s</span></div></article></div>",
+      "css": ".ds-col{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;background:var(--ardoise,#22303a);padding:.8rem}.ds-plate{position:relative;background:var(--plaque,#fbfbf8);color:var(--encre,#141414);padding:1rem .9rem .6rem;display:flex;flex-direction:column;min-height:11rem;transition:box-shadow .25s ease}.ds-plate::before{content:\"\";position:absolute;inset:0 0 auto 0;height:.45rem;background:var(--v1,#2563eb)}.ds-plate.ds-v2::before{background:var(--v2,#15803d)}.ds-plate.ds-served{box-shadow:0 .35rem 1rem rgba(0,0,0,.35)}.ds-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}.ds-jersey{font:700 1.35rem \"Barlow Condensed\",\"Arial Narrow\",sans-serif}.ds-state{font:600 1.15rem \"Barlow\",\"Segoe UI\",sans-serif;color:var(--encre-douce,#46525b)}.ds-score{flex:1;display:flex;align-items:center;justify-content:flex-end;font:700 4rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.ds-foot{display:flex;justify-content:space-between;font:500 1rem \"Barlow\",\"Segoe UI\",sans-serif;color:var(--encre-douce,#46525b)}.ds-foot b{font:700 1.15rem \"Barlow Condensed\",\"Arial Narrow\",sans-serif;color:var(--encre,#141414)}"
+    },
+    {
+      "name": "Pod Lifecycle States",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Pending dashed outline, starting moving hatch, ready enamel, terminating greyed and struck, failed red band.",
+      "html": "<div class=\"ds-states\"><div class=\"ds-s ds-pending\"><span>En attente</span><b>0</b></div><div class=\"ds-s ds-starting\"><span>Démarrage</span><b>0</b></div><div class=\"ds-s\"><span>Prêt</span><b>7</b></div><div class=\"ds-s ds-term\"><span>Arrêt</span><b>7</b></div><div class=\"ds-s ds-failed\"><span>En échec</span><b>3</b></div></div>",
+      "css": ".ds-states{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;background:var(--ardoise,#22303a);padding:.8rem}.ds-s{position:relative;background:var(--plaque,#fbfbf8);color:var(--encre,#141414);padding:1rem .7rem .6rem;display:flex;flex-direction:column;gap:.5rem;font:600 .9rem \"Barlow\",\"Segoe UI\",sans-serif}.ds-s::before{content:\"\";position:absolute;inset:0 0 auto 0;height:.45rem;background:var(--v1,#2563eb)}.ds-s b{font:700 3rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;text-align:right;font-variant-numeric:tabular-nums}.ds-pending{background:transparent;color:var(--plaque,#fbfbf8);outline:2px dashed var(--craie,#d5dde2);outline-offset:-2px}.ds-pending::before{opacity:.5}.ds-starting{background:repeating-linear-gradient(135deg,#f1f2ee 0 10px,#e2e5e1 10px 20px);background-size:28.28px 28.28px;animation:ds-hatch 1.2s linear infinite}.ds-starting b{color:var(--encre-douce,#46525b)}@keyframes ds-hatch{to{background-position:28.28px 0}}.ds-term{opacity:.38;filter:grayscale(1)}.ds-term b{text-decoration:line-through;text-decoration-thickness:.08em}.ds-failed::before{background:var(--echec,#d92d20)}.ds-failed span{color:var(--echec,#d92d20)}@media (prefers-reduced-motion:reduce){.ds-starting{animation:none}}"
+    },
+    {
+      "name": "Request Barcode and Failure Counter",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Hairline bars per recent request coloured by version or failure, beside the zero that proves no downtime.",
+      "html": "<div class=\"ds-ruban\"><div class=\"ds-bars\"><i></i><i></i><i class=\"v1\"></i><i class=\"v1\"></i><i class=\"v1\"></i><i class=\"v2\"></i><i class=\"v1\"></i><i class=\"v2\"></i><i class=\"v2\"></i><i class=\"v2\"></i></div><p class=\"ds-echecs\"><b>0</b><span>requêtes<br>en échec</span></p></div>",
+      "css": ".ds-ruban{display:grid;grid-template-columns:1fr auto;gap:.9rem;background:var(--fond,#e7eae8);padding:.9rem}.ds-bars{display:flex;gap:2px;height:2.6rem;background:var(--plaque,#fbfbf8);padding:.6rem .9rem}.ds-bars i{flex:1;background:var(--trait,#c9cfcc)}.ds-bars i.v1{background:var(--v1,#2563eb)}.ds-bars i.v2{background:var(--v2,#15803d)}.ds-bars i.ko{background:var(--echec,#d92d20)}.ds-echecs{margin:0;background:var(--ardoise,#22303a);color:var(--plaque,#fbfbf8);padding:.5rem 1.1rem;display:flex;align-items:center;gap:.8rem}.ds-echecs b{font:700 3.6rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-echecs span{font:400 1rem/1.2 \"Barlow\",\"Segoe UI\",sans-serif;color:var(--craie,#d5dde2)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "White field with a 2px rule border that shifts to slate on focus.",
+      "html": "<label class=\"ds-field\">Nom<input type=\"text\" placeholder=\"Alaoui\"></label>",
+      "css": ".ds-field{display:grid;gap:.3rem;font:600 .9rem \"Barlow\",\"Segoe UI\",sans-serif;color:var(--encre,#141414)}.ds-field input{font:400 1rem \"Barlow\",\"Segoe UI\",sans-serif;padding:.6rem .7rem;border:2px solid var(--trait,#c9cfcc);border-radius:3px;background:#fff;color:var(--encre,#141414)}.ds-field input:focus{outline:none;border-color:var(--ardoise,#22303a)}.ds-field input::placeholder{color:#6b757c}"
+    },
+    {
+      "name": "Traffic Switch",
+      "kind": "input",
+      "refersTo": "button-demo",
+      "description": "Pill switch; the checked track turns yellow because it is pressable.",
+      "html": "<label class=\"ds-switch\"><input type=\"checkbox\" checked> 4 requêtes / s</label>",
+      "css": ".ds-switch{display:inline-flex;align-items:center;gap:.5rem;font:600 .82rem \"Barlow\",\"Segoe UI\",sans-serif;cursor:pointer}.ds-switch input{appearance:none;width:2.4rem;height:1.35rem;border-radius:1rem;background:var(--trait,#c9cfcc);position:relative;margin:0;cursor:pointer;transition:background .2s}.ds-switch input::after{content:\"\";position:absolute;top:.18rem;left:.2rem;width:1rem;height:1rem;border-radius:50%;background:var(--plaque,#fbfbf8);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.2,.8,.2,1)}.ds-switch input:checked{background:var(--jaune,#f5c400)}.ds-switch input:checked::after{transform:translateX(1.02rem)}.ds-switch input:focus-visible{outline:3px solid var(--encre,#141414);outline-offset:2px}"
+    },
+    {
+      "name": "Command Strip",
+      "kind": "custom",
+      "refersTo": "command-strip",
+      "description": "The equivalent kubectl command on slate with a chalk explanation; red when the command failed.",
+      "html": "<p class=\"ds-cmd\">kubectl delete pod jee-app-7954b8ff9d-lmrtg -n jee-demo<span>Le ReplicaSet recrée un pod pour revenir à 3 réplicas.</span></p>",
+      "css": ".ds-cmd{margin:0;background:var(--ardoise,#22303a);color:var(--plaque,#fbfbf8);font:400 .78rem Consolas,\"Cascadia Mono\",ui-monospace,monospace;padding:.55rem .7rem;overflow-wrap:anywhere}.ds-cmd span{display:block;margin-top:.45rem;font:400 .82rem/1.35 \"Barlow\",\"Segoe UI\",sans-serif;color:var(--craie,#d5dde2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Hand-Hung Scoreboard",
+    "overview": "The cluster is a stadium scoreboard: a painted slate frame holds white enamel plates, and every pod is a team plate whose tally of served requests is readable from the back row. The slate owns the header and the node columns; the plates carry the numbers; colour is reserved for data and for the things you can press. Nothing glows, nothing is bevelled, there are no stadium lights. The board is flat paint and enamel, and it changes only because the cluster changed.\n\nDensity is set for projection, not for a desk. The whole dashboard lives in one viewport at 1440x900 and 1920x1080 with no scrolling, and the root type size follows the viewport width so the same board reads the same in either projector resolution. Numbers are the heroes: condensed, tabular, black on white, and as large as the smallest plate allows. Text is Barlow, quiet and sturdy. The interface copy is French.\n\nThe world refuses the dark navy KPI-tile dashboard with status dots. State is never a dot; it is the plate itself changing material (dashed outline, moving hatch, white enamel, greyed and struck, red band).",
+    "keyCharacteristics": [
+      "Slate frame, white enamel plates, black condensed tabular numerals.",
+      "Colour is a data channel: blue is v1, green is v2, red is failure, and nothing else.",
+      "Yellow appears only on what can be pressed.",
+      "Flat surfaces; the only surface shadow is the momentary lift on a plate that just served a request.",
+      "One shared tally size across all pod plates, so equal scores read equal.",
+      "One projected viewport, scaled from the viewport width."
+    ],
+    "rules": [
+      {
+        "name": "The Pressable Yellow Rule",
+        "body": "Yellow (jaune) appears only on a control that does something when pressed. If it cannot be clicked, it is not yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Version Channel Rule",
+        "body": "Blue means v1 and green means v2, everywhere, with no other meaning. Never use either for decoration, links, or \"success\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Red Rule",
+        "body": "Red (echec) is reserved for failure. A zero failure count is only convincing because red would show if a request failed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that changes is set in Barlow Condensed with tabular numerals, so a rolling tally never shifts its neighbours.",
+        "section": "typography"
+      },
+      {
+        "name": "The Equal Scores Rule",
+        "body": "All pod plates share one tally size, computed from the smallest plate. Two equal scores must read as equal; a bigger plate never means a bigger number.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Projection Rule",
+        "body": "The cluster dashboard fits a single 1440x900 and a single 1920x1080 viewport with nothing hidden below the fold. Add rows by shrinking plates, never by scrolling.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Enamel Rule",
+        "body": "Surfaces are flat at rest. The only surface shadow is the served lift, and it lasts as long as the tally's roll-up.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep yellow (jaune) on pressable controls only: buttons, the stepper, the checked switch.",
+      "Do colour every version trace with v1 blue or v2 green, and use failure red only for failures.",
+      "Do show pod state by changing the plate's material (dashed outline, moving hatch, enamel, greyed and struck, red band), driven by the real Kubernetes state.",
+      "Do set all pod tallies at one shared size computed from the smallest plate.",
+      "Do set every changing number in Barlow Condensed with tabular numerals.",
+      "Do fit the cluster dashboard in one viewport at 1440x900 and 1920x1080, with the root size at `clamp(14px, 1.04vw, 21px)`.",
+      "Do keep plates, columns and panels square; reserve 3px to 4px radii for buttons, tabs and fields.",
+      "Do write UI copy in French."
+    ],
+    "donts": [
+      "Don't use yellow on labels, highlights, badges or anything that cannot be pressed.",
+      "Don't use blue or green for links, success messages or decoration; they belong to the versions.",
+      "Don't add bevels, gradients for volume, glows or offset shadows; the only surface shadow is the served lift.",
+      "Don't indicate state with coloured status dots or tile badges; the plate itself changes.",
+      "Don't size a tally by its plate's area; equal scores must look equal.",
+      "Don't let the cluster dashboard scroll at projection sizes.",
+      "Don't place a small uppercase label above a larger heading; labels title their own panel or column."
+    ]
+  }
+}

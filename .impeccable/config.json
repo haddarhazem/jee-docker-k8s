@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-orienteering.html"
+        ],
+        "createdAt": "2026-12-01T21:24:25.348Z",
+        "reason": "Claude decided: flat ISOM course purple (#a2238f) on white is the orienteering catalog world's defining ink in a throwaway decision sketch, not a gradient or neon-on-dark"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "app/src/main/webapp/css/style.css"
+        ],
+        "createdAt": "2026-12-01T22:03:35.239Z",
+        "reason": "Finish reviewer + Claude: .plaque::before is the contract-named version band (blue v1 / green v2 / red failed) on the top edge of square plates, the live data channel of the rolling-update demo; only side-tab finding in this file"
+      }
+    ]
+  }
+}
