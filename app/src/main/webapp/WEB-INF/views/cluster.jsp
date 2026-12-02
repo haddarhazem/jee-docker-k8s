@@ -16,7 +16,7 @@
             <ul class="composants">
                 <li>API server</li><li>Scheduler</li><li>Controller manager</li><li>etcd</li><li>Nginx Ingress</li>
             </ul>
-            <p class="decision" id="ctl-decision" aria-live="polite">Aucun pod d'application : il décide où les placer.</p>
+            <p class="decision" id="ctl-decision" aria-live="polite">Aucun pod d'application : il décide où les placer</p>
         </section>
 
         <div class="noeuds" id="noeuds">
@@ -77,5 +77,5 @@
     </aside>
 </main>
 
-<script src="${pageContext.request.contextPath}/js/cluster.js?v=${version}-r2"></script>
+<script src="${pageContext.request.contextPath}/js/cluster.js?v=${version}-r3"></script>
 <%@ include file="_footer.jspf" %>

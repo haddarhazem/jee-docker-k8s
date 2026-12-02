@@ -126,15 +126,16 @@ button { font: inherit; }
 .chemin b { display: block; font-family: var(--chiffres); font-size: 1.15rem; font-weight: 700; }
 .chemin span { font-size: .8rem; color: var(--encre-douce); }
 
-/* Bande du noeud de controle : pas de pods, seulement les composants qui decident */
+/* Bande du noeud de controle : une seule ligne, pas de pods, seulement les composants qui decident */
 .controle {
     background: var(--ardoise-fonce);
     color: var(--plaque);
-    padding: .55rem .8rem;
+    padding: .4rem .8rem;
     display: flex;
     align-items: center;
-    gap: .6rem 1.2rem;
-    flex-wrap: wrap;
+    gap: 1rem;
+    white-space: nowrap;
+    min-width: 0;
 }
 .controle[hidden] { display: none; }
 .controle > h2 {
@@ -146,16 +147,25 @@ button { font: inherit; }
     color: var(--craie);
     display: flex;
     gap: .8rem;
+    flex: none;
 }
 .controle.hs { background: repeating-linear-gradient(135deg, var(--ardoise) 0 12px, var(--ardoise-fonce) 12px 24px); }
-.composants { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.composants { display: flex; gap: .3rem; margin: 0; padding: 0; list-style: none; flex: none; }
 .composants li {
-    font-size: .75rem;
-    padding: .1rem .5rem;
+    font-size: .72rem;
+    padding: .05rem .45rem;
     border: 1px solid var(--ardoise-clair);
     color: var(--craie);
 }
-.decision { margin: 0 0 0 auto; font-size: .85rem; color: var(--craie); padding: .1rem .4rem; }
+.decision {
+    margin: 0 0 0 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: .85rem;
+    color: var(--craie);
+    padding: .05rem .4rem;
+}
 .decision b { color: var(--plaque); font-family: var(--chiffres); font-size: 1rem; }
 .decision.flash { animation: decision 1.6s ease-out; }
 @keyframes decision { from { background: var(--ardoise-clair); } to { background: transparent; } }
@@ -276,9 +286,9 @@ button { font: inherit; }
 /* Plaque de la base de donnees et son volume */
 .plaque.base::before { background: var(--encre); }
 .plaque.base .score small { font-family: var(--texte); font-size: 1.05rem; font-weight: 500; margin-left: .6rem; color: var(--encre-douce); letter-spacing: 0; }
-.plaque.base .score { font-size: 4.2rem; }
+.plaque.base .score { font-size: 3.4rem; }
 .base-bloc { display: flex; flex-direction: column; flex: none; }
-.base-bloc .plaque { height: 8rem; }
+.base-bloc .plaque { height: 6.6rem; padding-bottom: .4rem; }
 .plaque.base .score { justify-content: flex-start; }
 .volume {
     background: var(--ardoise-fonce);
@@ -440,6 +450,9 @@ table.liste { width: 100%; border-collapse: collapse; background: var(--plaque);
     .chemin { flex-wrap: wrap; gap: .5rem; }
     .chemin li { flex: 1 1 40%; margin-right: 0; }
     .chemin li::after { display: none; }
+    .controle { flex-wrap: wrap; white-space: normal; }
+    .composants { flex-wrap: wrap; }
+    .decision { margin-left: 0; }
     .liste th:nth-child(4), .liste td:nth-child(4), .liste th:nth-child(5), .liste td:nth-child(5) { display: none; }
     .entete-page { flex-direction: column; align-items: flex-start; }
 }

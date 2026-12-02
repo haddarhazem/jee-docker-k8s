@@ -181,7 +181,7 @@
         var bande = $("controle");
         bande.hidden = !ctl;
         if (!ctl) return;
-        $("ctl-nom").textContent = "Nœud de contrôle · " + ctl.name.replace("jee-demo-", "");
+        $("ctl-nom").textContent = "Nœud de contrôle";
         $("ctl-etat").textContent = ctl.ready ? "Ready" : "NotReady";
         bande.classList.toggle("hs", !ctl.ready);
 
@@ -196,9 +196,9 @@
         var nouvelle = !!ligne.dataset.cle;
         ligne.dataset.cle = cle;
         ligne.textContent = "";
-        ligne.appendChild(document.createTextNode("Dernière décision du scheduler : pod "));
+        ligne.appendChild(document.createTextNode("Scheduler, dernier placement : "));
         ligne.appendChild(el("b", "", m[1] === "postgres-0" ? "postgres-0" : "#" + code(m[1])));
-        ligne.appendChild(document.createTextNode(" → nœud "));
+        ligne.appendChild(document.createTextNode(" → "));
         ligne.appendChild(el("b", "", m[2].replace("jee-demo-", "")));
         if (nouvelle) {
             ligne.classList.remove("flash");
