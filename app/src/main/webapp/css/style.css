@@ -126,6 +126,40 @@ button { font: inherit; }
 .chemin b { display: block; font-family: var(--chiffres); font-size: 1.15rem; font-weight: 700; }
 .chemin span { font-size: .8rem; color: var(--encre-douce); }
 
+/* Bande du noeud de controle : pas de pods, seulement les composants qui decident */
+.controle {
+    background: var(--ardoise-fonce);
+    color: var(--plaque);
+    padding: .55rem .8rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem 1.2rem;
+    flex-wrap: wrap;
+}
+.controle[hidden] { display: none; }
+.controle > h2 {
+    margin: 0;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--craie);
+    display: flex;
+    gap: .8rem;
+}
+.controle.hs { background: repeating-linear-gradient(135deg, var(--ardoise) 0 12px, var(--ardoise-fonce) 12px 24px); }
+.composants { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.composants li {
+    font-size: .75rem;
+    padding: .1rem .5rem;
+    border: 1px solid var(--ardoise-clair);
+    color: var(--craie);
+}
+.decision { margin: 0 0 0 auto; font-size: .85rem; color: var(--craie); padding: .1rem .4rem; }
+.decision b { color: var(--plaque); font-family: var(--chiffres); font-size: 1rem; }
+.decision.flash { animation: decision 1.6s ease-out; }
+@keyframes decision { from { background: var(--ardoise-clair); } to { background: transparent; } }
+
 /* Colonnes des noeuds */
 .noeuds {
     flex: 1;

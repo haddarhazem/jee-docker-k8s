@@ -171,7 +171,40 @@
         var app = c.pods.filter(function (p) { return p.app === "jee-app"; });
         $("c-pods").textContent = app.length + " pod(s) sur " + workers.length + " nœuds";
         afficherNoeuds(workers, app, bdd, c.volume);
+        afficherControle(c.nodes, c.events);
         afficherEvenements(c.events);
+    }
+
+    // Noeud de controle : aucun pod d'application, mais c'est lui qui decide ou les placer
+    function afficherControle(noeuds, evs) {
+        var ctl = noeuds.filter(function (n) { return n.role === "control-plane"; })[0];
+        var bande = $("controle");
+        bande.hidden = !ctl;
+        if (!ctl) return;
+        $("ctl-nom").textContent = "Nœud de contrôle · " + ctl.name.replace("jee-demo-", "");
+        $("ctl-etat").textContent = ctl.ready ? "Ready" : "NotReady";
+        bande.classList.toggle("hs", !ctl.ready);
+
+        // Derniere decision du scheduler : "Successfully assigned ns/pod to noeud"
+        var dec = evs.filter(function (e) { return e.reason === "Scheduled"; })[0];
+        if (!dec) return;
+        var m = /assigned [^\/]+\/(\S+) to (\S+)/.exec(dec.message);
+        if (!m) return;
+        var cle = dec.time + m[1];
+        var ligne = $("ctl-decision");
+        if (ligne.dataset.cle === cle) return;
+        var nouvelle = !!ligne.dataset.cle;
+        ligne.dataset.cle = cle;
+        ligne.textContent = "";
+        ligne.appendChild(document.createTextNode("Dernière décision du scheduler : pod "));
+        ligne.appendChild(el("b", "", m[1] === "postgres-0" ? "postgres-0" : "#" + code(m[1])));
+        ligne.appendChild(document.createTextNode(" → nœud "));
+        ligne.appendChild(el("b", "", m[2].replace("jee-demo-", "")));
+        if (nouvelle) {
+            ligne.classList.remove("flash");
+            void ligne.offsetWidth;
+            ligne.classList.add("flash");
+        }
     }
 
     function afficherNoeuds(workers, pods, bdd, volume) {

@@ -11,6 +11,14 @@
             <li><b>PostgreSQL</b><span id="c-bdd">—</span></li>
         </ol>
 
+        <section class="controle" id="controle" aria-label="Nœud de contrôle">
+            <h2><span id="ctl-nom">Nœud de contrôle</span><span class="n-etat" id="ctl-etat">—</span></h2>
+            <ul class="composants">
+                <li>API server</li><li>Scheduler</li><li>Controller manager</li><li>etcd</li><li>Nginx Ingress</li>
+            </ul>
+            <p class="decision" id="ctl-decision" aria-live="polite">Aucun pod d'application : il décide où les placer.</p>
+        </section>
+
         <div class="noeuds" id="noeuds">
             <p class="message-vide">Lecture du cluster…</p>
         </div>
@@ -69,5 +77,5 @@
     </aside>
 </main>
 
-<script src="${pageContext.request.contextPath}/js/cluster.js?v=${version}"></script>
+<script src="${pageContext.request.contextPath}/js/cluster.js?v=${version}-r2"></script>
 <%@ include file="_footer.jspf" %>

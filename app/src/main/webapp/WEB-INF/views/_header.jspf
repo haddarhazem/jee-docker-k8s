@@ -8,7 +8,7 @@
     <title><c:out value="${titre}"/> · Gestion des étudiants</title>
     <link rel="preload" href="${pageContext.request.contextPath}/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
     <%-- ?v= : chaque version de l'image a son propre CSS, le navigateur ne garde pas l'ancien en cache --%>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=${version}">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=${version}-r2">
 </head>
 <body class="${classePage}">
 <header class="cadre">
